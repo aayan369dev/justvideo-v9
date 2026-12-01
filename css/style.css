@@ -636,3 +636,54 @@ html.pv-lock, html.pv-lock body { overflow: hidden; }
 .shelf.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 .shelf.two .card h3 { font-size: 26px; }
 @media (max-width: 560px) { .shelf.two { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Clients: logos are links */
+.cl-link { display: block; color: inherit; text-decoration: none; }
+.cl-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+
+/* Flyer: WhatsApp chat button */
+.fl-contact a.fl-wa { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin: 0 0 0 4px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .2s, background .2s; }
+.fl-contact a.fl-wa svg { width: 30px; height: 30px; }
+.fl-contact a.fl-wa::before, .fl-contact a.fl-wa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; pointer-events: none; animation: flWave 2.4s ease-out infinite; }
+.fl-contact a.fl-wa::after { animation-delay: 1.2s; }
+.fl-contact a.fl-wa:hover, .fl-contact a.fl-wa:focus-visible { background: #1ebe5a; color: #fff; transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .fl-contact a.fl-wa::before, .fl-contact a.fl-wa::after { animation: none; } }
+
+/* Back to top */
+.to-top { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #1c2459; color: #fff; box-shadow: 0 0 0 2px #e9b44c, 0 8px 22px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .25s, transform .25s, visibility .25s, background .2s; -webkit-tap-highlight-color: transparent; }
+.to-top svg { width: 22px; height: 22px; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover, .to-top:focus-visible { background: #2c3a8c; }
+.to-top:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+
+/* Phone fixes: nothing cut off or overlapping */
+.wk h3, .shelf .card h3, .clients b { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wk img { border-radius: 18px; }
+  .wk h3 { font-size: 26px; }
+  .wk p { font-size: 16px; max-width: none; }
+  .fl-contact { flex-wrap: nowrap; gap: 10px; }
+  .fl-contact > div { min-width: 0; }
+  .fl-contact a.fl-ring { width: 52px; height: 52px; flex: 0 0 52px; margin: 0 4px 0 10px; }
+  .fl-contact a.fl-ring svg { width: 22px; height: 22px; }
+  .fl-contact a { margin-right: 0; }
+  .fl-contact a.fl-wa { width: 48px; height: 48px; flex: 0 0 48px; margin: 0 8px 0 auto; }
+  .fl-contact a.fl-wa svg { width: 26px; height: 26px; }
+  .fl-contact > div a { font-size: clamp(18px, 5.4vw, 24px); }
+}
+@media (max-width: 360px) { .fl-contact { gap: 6px; } .fl-contact a.fl-ring { margin-left: 6px; } }
+@media (max-width: 640px) {
+  .fl-contact > div small { white-space: nowrap; font-size: 11px; letter-spacing: .08em; }
+  .fl-contact > div a { white-space: nowrap; }
+}
+@media (max-width: 360px) { .fl-contact > div small { font-size: 10px; letter-spacing: .05em; } .fl-contact > div a { font-size: 17px; } }
+@media (max-width: 640px) {
+  .fl-contact a.fl-wa { margin: 0 0 0 4px; }
+  .to-top { width: 42px; height: 42px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .to-top svg { width: 20px; height: 20px; }
+}
+@media (max-width: 640px) { .fl-contact a.fl-wa { margin-left: 12px; } }
