@@ -254,3 +254,18 @@
     fio.observe(fl);
   }
 })();
+
+
+/* Back to top: shows after scrolling, returns to the hero */
+(function () {
+  var b = document.getElementById('toTop');
+  if (!b) return;
+  var ticking = false;
+  function upd() { b.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 500); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  b.addEventListener('click', function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  });
+  upd();
+})();
