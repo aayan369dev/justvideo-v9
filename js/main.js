@@ -210,6 +210,71 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) closeBox(); });
   })();
 
+  /* Menu: sliding indicator, active section, drop-in */
+  (function () {
+    var nav = document.querySelector('header.top nav');
+    var head = document.querySelector('header.top');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    var ink = document.createElement('span'); ink.className = 'nav-ink'; ink.setAttribute('aria-hidden', 'true'); nav.appendChild(ink);
+    links.forEach(function (a, i) { a.style.setProperty('--i', i); });
+    var active = null;
+    function moveTo(a) {
+      if (!a) { ink.classList.remove('on'); return; }
+      ink.style.left = a.offsetLeft + 'px';
+      ink.style.top = a.offsetTop + 'px';
+      ink.style.width = a.offsetWidth + 'px';
+      ink.style.height = a.offsetHeight + 'px';
+      ink.style.setProperty('--ink-c', getComputedStyle(a).getPropertyValue('--c').trim() || '');
+      ink.classList.add('on');
+    }
+    links.forEach(function (a) {
+      a.addEventListener('mouseenter', function () { moveTo(a); });
+      a.addEventListener('focus', function () { moveTo(a); });
+      a.addEventListener('mouseleave', function () { moveTo(active); });
+      a.addEventListener('blur', function () { moveTo(active); });
+    });
+    var targets = links.map(function (a) { return document.getElementById((a.getAttribute('href') || '').slice(1)); });
+    function spy() {
+      var probe = window.innerHeight * 0.35, cur = null;
+      for (var i = 0; i < targets.length; i++) {
+        var t = targets[i]; if (!t) continue;
+        var r = t.getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) { cur = links[i]; break; }
+      }
+      if (cur !== active) {
+        if (active) active.classList.remove('active');
+        active = cur;
+        if (active) { active.classList.add('active'); active.setAttribute('aria-current', 'true'); }
+        links.forEach(function (a) { if (a !== active) a.removeAttribute('aria-current'); });
+        moveTo(active);
+      }
+      if (head) head.classList.toggle('stuck', (window.pageYOffset || document.documentElement.scrollTop) > 8);
+    }
+    var tick = false;
+    window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; spy(); }); }, { passive: true });
+    window.addEventListener('resize', function () { moveTo(active); });
+    spy();
+    if (!reduce) {
+      nav.classList.add('nav-pre');
+      var played = false;
+      function play() { if (played) return; played = true; nav.classList.remove('nav-pre'); nav.classList.add('nav-in'); setTimeout(function () { nav.classList.remove('nav-in'); }, 1400); }
+      document.addEventListener('introdone', play);
+      setTimeout(play, 9000);
+      var intro = document.getElementById('intro');
+      if (!intro || getComputedStyle(intro).display === 'none') play();
+    }
+  })();
+
+  /* Back to top button */
+  (function () {
+    var b = document.getElementById('toTop');
+    if (!b) return;
+    function chk() { b.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 700); }
+    window.addEventListener('scroll', chk, { passive: true }); chk();
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  })();
+
   if (reduce) return;
 
   /* Count-up numbers when the work section comes into view */
@@ -253,19 +318,4 @@
     }, { threshold: 0.2 });
     fio.observe(fl);
   }
-})();
-
-
-/* Back to top: shows after scrolling, returns to the hero */
-(function () {
-  var b = document.getElementById('toTop');
-  if (!b) return;
-  var ticking = false;
-  function upd() { b.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 500); ticking = false; }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-  b.addEventListener('click', function () {
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-  });
-  upd();
 })();
