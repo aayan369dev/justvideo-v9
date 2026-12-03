@@ -683,3 +683,39 @@ nav a:active { transform: scale(.94); transition-duration: .1s; }
 .nav-ink { height: auto; top: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink-c, var(--accent)) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-c, var(--accent)) 38%, transparent), 0 6px 16px color-mix(in srgb, var(--ink-c, var(--accent)) 22%, transparent); transition: left .45s cubic-bezier(.34, 1.4, .64, 1), top .45s cubic-bezier(.34, 1.4, .64, 1), width .45s cubic-bezier(.34, 1.4, .64, 1), height .45s cubic-bezier(.34, 1.4, .64, 1), opacity .25s, background .3s, box-shadow .3s; }
 @media (max-width: 760px) { nav a { padding: 6px 11px; } }
 @media (prefers-reduced-motion: reduce) { nav a { transition: color .2s; } }
+
+/* Wide detail card: Sony G Master lenses */
+.eq.eq-wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto; }
+.eq-wide .eq-img { align-self: start; aspect-ratio: 5 / 4; }
+.eq-wide .eq-img img { object-fit: contain; }
+.eq-more h4 { font-family: var(--font-display); font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; margin: 18px 0 8px; }
+.eq-more .lt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; counter-reset: lt; }
+.eq-more .lt li { counter-increment: lt; padding: 10px 12px 10px 38px; position: relative; border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 2px; }
+.eq-more .lt li::before { content: counter(lt); position: absolute; left: 10px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 11px/20px var(--font-mono, monospace); text-align: center; }
+.eq-more .lt b { font-size: 14px; }
+.eq-more .ex { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.eq-more .use { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.eq-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.eq-more table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.eq-more th, .eq-more td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.eq-more thead th { font: 600 11px var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eq-more tbody th { font-weight: 700; white-space: nowrap; }
+.eq-more .note { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+#pvInfo .eq-more, #pvInfo .eq-fl, #eqvInfo .eq-more { display: none; }
+@media (max-width: 900px) { .eq.eq-wide { grid-template-columns: minmax(0, 1fr); } .eq-wide .eq-img { max-height: 320px; aspect-ratio: auto; } .eq-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .eq-more .lt { grid-template-columns: minmax(0, 1fr); } .eq-wide .eq-img { aspect-ratio: 5 / 3; } }
+.eq-more .lt li::before { transform: none; }
+.eq-more .lt li { color: var(--fg); font-size: 13px; line-height: 1.4; }
+.eq-more .lt b { color: var(--fg); }
+
+/* Sony G card: same layout as the other lens cards, details folded away */
+.eq-more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+.eq-more summary { cursor: pointer; font: 600 12px var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding: 6px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.eq-more summary::-webkit-details-marker { display: none; }
+.eq-more summary::after { content: "+"; font-size: 16px; transition: transform .25s; }
+.eq-more[open] summary::after { transform: rotate(45deg); }
+.eq-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eq-more h4 { font-size: 16px; margin: 14px 0 6px; }
+.eq-more .lt { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.eq-two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.eq-more table { font-size: 12.5px; }
