@@ -234,13 +234,19 @@
       a.addEventListener('mouseleave', function () { moveTo(active); });
       a.addEventListener('blur', function () { moveTo(active); });
     });
-    var targets = links.map(function (a) { return document.getElementById((a.getAttribute('href') || '').slice(1)); });
+    var extra = { rental: ['rent-promo'], kaam: ['films', 'serials'] };
+    var targets = links.map(function (a) {
+      var id = (a.getAttribute('href') || '').slice(1);
+      return [id].concat(extra[id] || []).map(function (x) { return document.getElementById(x); }).filter(Boolean);
+    });
     function spy() {
       var probe = window.innerHeight * 0.35, cur = null;
       for (var i = 0; i < targets.length; i++) {
-        var t = targets[i]; if (!t) continue;
-        var r = t.getBoundingClientRect();
-        if (r.top <= probe && r.bottom > probe) { cur = links[i]; break; }
+        for (var k = 0; k < targets[i].length; k++) {
+          var r = targets[i][k].getBoundingClientRect();
+          if (r.top <= probe && r.bottom > probe) { cur = links[i]; break; }
+        }
+        if (cur) break;
       }
       if (cur !== active) {
         if (active) active.classList.remove('active');

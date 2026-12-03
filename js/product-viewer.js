@@ -14,8 +14,8 @@
     var h = c.querySelector('h3'); c.setAttribute('aria-label', 'View ' + (h ? h.textContent : 'product') + ' in 360 degrees');
     var box = c.querySelector('.eq-img');
     if (box && !box.querySelector('.eq-360')) { var b = document.createElement('span'); b.className = 'eq-360'; b.textContent = '360° VIEW'; box.appendChild(b); }
-    c.addEventListener('click', function () { open(c); });
-    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    c.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('details')) return; open(c); });
+    c.addEventListener('keydown', function (e) { if (e.target.closest && e.target.closest('details')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
   });
 
   var list = [], idx = 0, lastFocus = null, raf = 0, last = 0, t = 0;
